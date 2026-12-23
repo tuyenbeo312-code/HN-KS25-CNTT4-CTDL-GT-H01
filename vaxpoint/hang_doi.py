@@ -69,4 +69,18 @@ class LinkedQueue:
         """PHA 2 (Mục 4.6). Khách tiêm có mã tiêm chủng value rời hàng: bỏ node đầu tiên có giá trị value.
         Có thì trả True, không có thì trả False và hàng giữ nguyên."""
         # PHA_2
-        pass
+        truoc = None
+        current = self.head
+        while current is not None and current.value != value:
+            truoc = current
+            current = current.next
+        if current is None:  # hàng rỗng hoặc không tìm thấy
+            return False
+        if truoc is None:  # xoá ở đầu hàng
+            self.head = current.next
+        else:
+            truoc.next = current.next
+        if current is self.tail:  # xoá ở cuối hàng
+            self.tail = truoc
+        self._size -= 1
+        return True
